@@ -28,11 +28,11 @@ def process_parts(dirname: str):
     for filename in os.listdir(dirname):
         if not filename.endswith(".pdf"):
             continue
+        full_filename = f"{dirname}/{filename}"
         if filename == full_score:
-            process_full_score(filename)
+            process_full_score(full_filename)
         else:
-            filename = f"{dirname}/{filename}"
-            process_part(filename)
+            process_part(full_filename)
     
 
 if __name__ == "__main__":
